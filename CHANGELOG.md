@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0.4 — 2026-12-18
+
+### Added
+- **Full paytable** for Synapse Reels: a PAYTABLE button opens a dialog listing all seven symbols with their ×3, ×4 and ×5 pays and the wild rule.
+- **Visit stats** under the reels: spins, best win and net credits for this visit (kept in memory only, cleared on reload or reset).
+- Favicon (the hexagon mark) and Open Graph / Twitter card metadata for link previews.
+
+### Changed
+- Asset `?v=` strings bumped to 1.0.4.
+
 ## v1.0.3 — 2026-12-18
 
 ### Changed
