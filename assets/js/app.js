@@ -208,6 +208,7 @@
     if(event.key==="Escape"){
       event.stopImmediatePropagation();
       if(top.el.id==="settingsDialog")closeDialog("settingsDialog");
+      else if(top.el.id==="paytableDialog")closeDialog("paytableDialog");
       else if(top.el.id==="realityCheck")continuePlaying();
       else if(top.el.id==="breakScreen")closeDialog("breakScreen");
     }
@@ -273,6 +274,9 @@
     openDialog("settingsDialog","settingsClose");
   }
   function initSettings(){
+    document.addEventListener("click",event=>{if(event.target.closest("[data-open-paytable]")){event.preventDefault();openDialog("paytableDialog","paytableClose")}});
+    $("paytableClose").addEventListener("click",()=>closeDialog("paytableDialog"));
+    $("paytableDialog").addEventListener("click",event=>{if(event.target===$("paytableDialog"))closeDialog("paytableDialog")});
     document.addEventListener("click",event=>{if(event.target.closest("[data-open-settings]")){event.preventDefault();if(!$("realityCheck").hidden)continuePlaying();openSettings()}});
     $("settingsClose").addEventListener("click",()=>closeDialog("settingsDialog"));
     $("settingsDialog").addEventListener("click",event=>{if(event.target===$("settingsDialog"))closeDialog("settingsDialog")});

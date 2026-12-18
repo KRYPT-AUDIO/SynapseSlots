@@ -1,7 +1,7 @@
-/* Synapse Slots — main stylesheet (v1.0.3)
+/* Synapse Slots — main stylesheet (v1.0.4)
    Visual language: DESIGN.md (tokens in design-tokens.css, used as var(--ds-…)).
    Synapse branding, copy and layout are our own. */
-@import url("design-tokens.css?v=1.0.3");
+@import url("design-tokens.css?v=1.0.4");
 
 :root{
   color-scheme:dark;
@@ -203,6 +203,15 @@ button{cursor:pointer}
 .slot-options button{flex:1;min-height:38px;border:0;border-radius:var(--r-lg);background:var(--c-surface);color:var(--c-ink);font:var(--ds-font-weight-ui) 12px var(--font)}
 .slot-options button:hover{background:var(--c-surface-2)}
 .slot-options button[aria-pressed=true]{background:var(--c-secondary);color:var(--c-on)}
+.slot-stats{display:flex;gap:var(--s-sm);margin-top:var(--s-sm)}
+.slot-stats span{flex:1;padding:var(--s-xs) var(--s-sm);border:1px solid var(--c-line);border-radius:var(--r-md);text-align:center}
+.slot-stats small{display:block;font-size:10px;letter-spacing:.06em;color:var(--c-muted)}
+.slot-stats b{font-size:14px}.slot-stats b[data-sign=up]{color:var(--c-primary)}
+.paytable-full{width:100%;border-collapse:collapse;margin:var(--s-md) 0;font-size:var(--ds-text-body)}
+.paytable-full th,.paytable-full td{padding:var(--s-sm);border-bottom:1px solid var(--c-line);text-align:right;font-variant-numeric:tabular-nums}
+.paytable-full th:first-child{text-align:left}.paytable-full thead th{font-size:12px;color:var(--c-muted)}
+.paytable-full tbody th{font-weight:600}.paytable-full em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--c-secondary);color:var(--c-on);margin-left:var(--s-xs)}
+.pay-glyph{display:inline-block;width:1.6em;text-align:center}
 .paytable{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-xs);margin-top:var(--s-md)}
 .pay-item{padding:var(--s-sm) var(--s-xs);text-align:center;border:1px solid var(--c-line);border-radius:var(--r-md)}
 .pay-item b{display:block;font-size:16px}.pay-item small{font-size:11px;color:var(--c-muted)}

@@ -18,6 +18,7 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let state = load(), reels = Array.from({length:5},()=>[pick(),pick(),pick()]);
   let busy = false, autoRemaining = 0, autoTimer = null;
+  const stats = {spins:0, best:0, net:0};
 
   function load(){try{const v=JSON.parse(localStorage.getItem("synapse-slots-wallet"));return v&&Number.isFinite(v.balance)&&Number.isInteger(v.betIndex)?v:{balance:1000,betIndex:1}}catch{return{balance:1000,betIndex:1}}}
   function save(){try{localStorage.setItem("synapse-slots-wallet",JSON.stringify(state))}catch{}}
@@ -29,6 +30,10 @@
     $("slotBalance").textContent=format(state.balance);
     $("navBalance").innerHTML=`${format(state.balance)} <em>CR</em>`;
     $("betValue").textContent=bets[state.betIndex];
+    $("statSpins").textContent=format(stats.spins);
+    $("statBest").textContent=format(stats.best);
+    $("statNet").textContent=(stats.net>0?"+":stats.net<0?"−":"")+format(Math.abs(stats.net));
+    $("statNet").dataset.sign=stats.net>0?"up":stats.net<0?"down":"even";
     save();
   }
   function message(text,win=false){$("slotMessage").textContent=text;$("slotMessage").style.color=win?"var(--c-primary)":"var(--c-muted)"}
@@ -52,7 +57,7 @@
     if(busy)return;
     const bet=bets[state.betIndex];
     if(state.balance<bet){message("NOT ENOUGH CREDITS — LOWER YOUR BET OR RESET");stopAuto();return}
-    busy=true;$("spinButton").disabled=true;state.balance-=bet;update();message("REELS IN MOTION…");
+    busy=true;$("spinButton").disabled=true;state.balance-=bet;stats.spins++;stats.net-=bet;update();message("REELS IN MOTION…");
     const next=Array.from({length:5},()=>[pick(),pick(),pick()]);
     const columns=[...document.querySelectorAll(".reel")];
     await Promise.all(columns.map((column,index)=>new Promise(resolve=>{
@@ -65,16 +70,17 @@
     })));
     reels=next;renderReels();
     const result=evaluate();
-    if(result.total){state.balance+=result.total;markWins(result.hits);message(`WIN ${format(result.total)} CREDITS · ${result.hits.length} LINE${result.hits.length===1?"":"S"}`,true)}
+    if(result.total){state.balance+=result.total;stats.net+=result.total;stats.best=Math.max(stats.best,result.total);markWins(result.hits);message(`WIN ${format(result.total)} CREDITS · ${result.hits.length} LINE${result.hits.length===1?"":"S"}`,true)}
     else message("NO WIN THIS TIME — READY FOR ANOTHER?");
     update();busy=false;$("spinButton").disabled=false;
     if(autoRemaining>0){autoRemaining--;updateAuto();if(autoRemaining>0)autoTimer=setTimeout(spin,550);else stopAuto()}
   }
   function updateAuto(){$("autoButton").setAttribute("aria-pressed",String(autoRemaining>0));$("autoButton").textContent=autoRemaining?`STOP AUTO (${autoRemaining})`:"AUTO ×10"}
   function stopAuto(){autoRemaining=0;clearTimeout(autoTimer);updateAuto()}
-  function reset(){if(busy)return;stopAuto();state.balance=1000;update();message("DEMO CREDITS RESET TO 1,000")}
+  function reset(){if(busy)return;stopAuto();state.balance=1000;stats.spins=0;stats.best=0;stats.net=0;update();message("DEMO CREDITS RESET TO 1,000")}
   function init(){
     renderReels();update();
+    $("paytableRows").innerHTML=symbols.map(s=>`<tr><th scope="row"><span class="pay-glyph" aria-hidden="true">${s.glyph}</span> ${s.name}${s.name==="Synapse"?" <em>wild</em>":""}</th>${s.pays.map(p=>`<td>${p}</td>`).join("")}</tr>`).join("");
     $("paytable").innerHTML=symbols.slice(0,4).map(s=>`<div class="pay-item"><b>${s.glyph}</b><small>${s.name} · ×3 ${s.pays[0]}</small></div>`).join("");
     $("spinButton").addEventListener("click",spin);
     $("betDown").addEventListener("click",()=>{if(!busy){state.betIndex=Math.max(0,state.betIndex-1);update()}});
