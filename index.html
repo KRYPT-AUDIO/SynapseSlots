@@ -12,12 +12,12 @@
   <meta property="og:description" content="A free-play demo slots lobby with Synapse Reels. Play credits only: no deposits, prizes or real-money play. 18+.">
   <meta property="og:site_name" content="Synapse Slots">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=1.0.4">
-  <link rel="stylesheet" href="assets/css/main.css?v=1.0.4">
-  <script defer src="assets/js/config.js?v=1.0.4"></script>
-  <script defer src="assets/js/data.js?v=1.0.4"></script>
-  <script defer src="assets/js/slots.js?v=1.0.4"></script>
-  <script defer src="assets/js/app.js?v=1.0.4"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.1.0">
+  <script defer src="assets/js/config.js?v=1.1.0"></script>
+  <script defer src="assets/js/data.js?v=1.1.0"></script>
+  <script defer src="assets/js/slots.js?v=1.1.0"></script>
+  <script defer src="assets/js/app.js?v=1.1.0"></script>
 </head>
 <body>
   <a class="skip-link" href="#games">Skip to games</a>
@@ -91,12 +91,13 @@
         <div class="originals-intro">
           <div class="eyebrow"><span class="eyebrow-line"></span> BUILT BY SYNAPSE</div>
           <h2>MEET YOUR<br><span>NEW ORIGINAL.</span></h2>
-          <p>Five reels. Five paylines. One Synapse wild. Our own demo slot, built for the lobby and powered by free-play credits.</p>
+          <p>Five reels. Five paylines. One Synapse wild and a free-spins bonus. Our own demo slot, built for the lobby and powered by free-play credits.</p>
           <div class="original-features"><div><span class="feature-icon">✦</span><span><b>Five reels</b><small>Classic slot layout</small></span></div><div><span class="feature-icon">◇</span><span><b>Five paylines</b><small>Multiple ways to win</small></span></div><div><span class="feature-icon">∞</span><span><b>Free credits</b><small>Reset whenever you like</small></span></div></div>
           <p class="fine-print">Demo credits have no cash value and cannot be withdrawn or exchanged.</p>
         </div>
         <div class="slot-shell">
           <div class="slot-header"><div><span class="slot-live"></span> SYNAPSE ORIGINAL</div><span class="slot-version">NEON REELS / 01</span></div>
+          <div class="fs-banner" id="fsBanner" role="status" hidden><b>FREE SPINS · ×2 WINS</b><span><b id="fsLeft">0</b> left · won <b id="fsWon">0</b></span></div>
           <div class="slot-machine"><div class="slot-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="reels" id="reels" aria-label="Slot reels"></div><div class="win-message" id="slotMessage" aria-live="polite">READY WHEN YOU ARE</div></div>
           <div class="slot-controls">
             <div class="slot-metric"><small>CREDITS</small><b id="slotBalance">1,000</b></div>
@@ -153,7 +154,7 @@
       <p>Synapse Slots is operated by <span data-site="company.name">Synapse Labs UK Ltd</span>, a company registered in <span data-site="company.registeredIn" data-missing="[place of registration to be added]"></span> with company number <span data-site="company.number" data-missing="[company number to be added]"></span>. Registered office: <span data-site="company.office" data-missing="[registered office address to be added]"></span>.<span data-site-optional="company.vat"> VAT number: <span data-site="company.vat"></span>.</span></p>
       <p>Synapse Slots does not offer gambling: no money can be deposited, staked or won, so it is not licensed by the Gambling Commission. Game names and artwork belong to their providers, Inspired Entertainment, ELK Studios and Hacksaw Gaming. Synapse Slots is not affiliated with or endorsed by them.</p>
     </div>
-    <div class="shell footer-bottom"><span>© <span class="js-year">2026</span> <span data-site="company.name">Synapse Labs UK Ltd</span>. All rights reserved.</span><span>Demo environment · <span class="version-tag">v<span data-site="version">1.0.4</span></span></span></div>
+    <div class="shell footer-bottom"><span>© <span class="js-year">2026</span> <span data-site="company.name">Synapse Labs UK Ltd</span>. All rights reserved.</span><span>Demo environment · <span class="version-tag">v<span data-site="version">1.1.0</span></span></span></div>
   </footer>
 
   <div class="game-player" id="gamePlayer" hidden role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -192,6 +193,7 @@
       <div class="eyebrow">SYNAPSE REELS</div>
       <h2 id="paytableTitle">Pay<span>table</span></h2>
       <p class="settings-session">Wins pay left to right on <b>5 paylines</b>. The ✦ Synapse symbol is wild and substitutes for any other symbol. Values are multiples of the line bet (your bet ÷ 5).</p>
+      <p class="settings-session"><b>❋ Bonus:</b> 3 or more Bonus symbols anywhere on the reels start free spins: 3 give 8, 4 give 12, 5 or more give 20. Free spins cost nothing, pay ×2 and 3 or more Bonus symbols add 5 more. Bonus symbols do not pay on lines and the wild cannot replace them.</p>
       <table class="paytable-full"><thead><tr><th scope="col">Symbol</th><th scope="col">×3</th><th scope="col">×4</th><th scope="col">×5</th></tr></thead><tbody id="paytableRows"></tbody></table>
       <p class="setting-note">Free-play credits only. They have no cash value and cannot be withdrawn.</p>
     </div>
