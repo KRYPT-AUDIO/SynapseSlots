@@ -1,7 +1,7 @@
-/* Synapse Slots — main stylesheet (v1.0.4)
+/* Synapse Slots — main stylesheet (v1.1.0)
    Visual language: DESIGN.md (tokens in design-tokens.css, used as var(--ds-…)).
    Synapse branding, copy and layout are our own. */
-@import url("design-tokens.css?v=1.0.4");
+@import url("design-tokens.css?v=1.1.0");
 
 :root{
   color-scheme:dark;
@@ -203,6 +203,9 @@ button{cursor:pointer}
 .slot-options button{flex:1;min-height:38px;border:0;border-radius:var(--r-lg);background:var(--c-surface);color:var(--c-ink);font:var(--ds-font-weight-ui) 12px var(--font)}
 .slot-options button:hover{background:var(--c-surface-2)}
 .slot-options button[aria-pressed=true]{background:var(--c-secondary);color:var(--c-on)}
+.fs-banner{display:flex;justify-content:space-between;align-items:center;gap:var(--s-sm);margin-bottom:var(--s-sm);padding:var(--s-sm) var(--s-md);border-radius:var(--r-lg);background:var(--c-secondary);color:var(--c-on);font-size:13px}
+.fs-banner[hidden]{display:none}
+.slot-machine.is-bonus{outline:2px solid var(--c-secondary);outline-offset:2px}
 .slot-stats{display:flex;gap:var(--s-sm);margin-top:var(--s-sm)}
 .slot-stats span{flex:1;padding:var(--s-xs) var(--s-sm);border:1px solid var(--c-line);border-radius:var(--r-md);text-align:center}
 .slot-stats small{display:block;font-size:10px;letter-spacing:.06em;color:var(--c-muted)}

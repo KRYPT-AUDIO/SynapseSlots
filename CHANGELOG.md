@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.0 — 2026-12-18
+
+### Added
+- **Free-spins bonus round** in Synapse Reels. A new ❋ Bonus symbol pays nothing on lines; 3 or more anywhere on the reels start free spins (3 give 8, 4 give 12, 5 or more give 20). Free spins cost no credits, pay ×2 and play automatically, with a banner showing spins left and bonus winnings. 3 or more Bonus symbols during the round add 5 spins.
+- The paytable dialog explains the bonus.
+
+### Notes
+- Bet changes and AUTO are locked during free spins. A play-time reminder pauses the round and the next press of FREE SPIN resumes it. An unfinished round is not saved across a page reload. Reset credits cancels it.
+- Bonus symbols appear on about 1 in 25 spins, and the other symbols were re-weighted to match.
+
 ## v1.0.4 — 2026-12-18
 
 ### Added
