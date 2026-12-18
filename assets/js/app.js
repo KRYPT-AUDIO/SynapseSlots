@@ -252,6 +252,7 @@
   }
   function showReminder(){
     window.dispatchEvent(new CustomEvent("synapse:pause"));
+    try{$("gameFrame").contentWindow.postMessage({type:"synapse:pause"},location.origin)}catch{}
     $("realityTime").textContent=describe(minutesSince(session.start));
     openDialog("realityCheck","realityContinue");
   }
