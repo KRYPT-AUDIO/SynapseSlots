@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.3.0 — 2026-12-18
+
+### Added
+- **Artwork for every Synapse Original** (`games/assets/<game>/`, 48 SVG files, about 300 KB in total): a drawn symbol set for each game (crowns, pyramids, lanterns, jellyfish, rockets and so on), a full-screen background scene, and a cover for the lobby card. The lobby cards for the Originals now show their cover instead of a single glyph. If a drawing fails to load, the reel falls back to the old text symbol.
+- **Sound** for every game, made live in the browser with the Web Audio API (no audio files): spin whoosh, reel stops, win jingles in three sizes, a big-win fanfare, an expanding-wild sweep, a free-spins fanfare and a free-spins end tune. Each game has its own key, scale and tone. Sound starts only after the visitor presses a button, a 🔊 button mutes it (kept in `synapse-slots-originals-sound`), it pauses when the tab is hidden, and a play-time reminder silences it.
+- **Big win** banner over the reels for wins of 10× the bet or more, and a gentle pulse on winning symbols (off when the device asks for reduced motion).
+- Paytable rows show the drawn symbols.
+
+### Changed
+- Reels now use a dark tinted tile in each game's colours so the artwork stands out. The symbols were renamed to match the drawings (for example Eye of Ra, Gold Ingot, UFO).
+- The cookies and storage page lists the sound setting.
+
 ## v1.2.0 — 2026-12-18
 
 ### Added

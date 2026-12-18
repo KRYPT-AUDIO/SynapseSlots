@@ -1,7 +1,7 @@
 /* Synapse Originals game pages. Built on the site's design tokens (../assets/css/design-tokens.css). */
 :root{color-scheme:dark;--font:var(--ds-font-body),system-ui,sans-serif;--g-a:var(--ds-color-secondary);--g-b:var(--ds-color-canvas);--cols:5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ds-color-ink);font:var(--ds-font-weight-body) var(--ds-text-body)/1.5 var(--font);background:linear-gradient(160deg,var(--g-a),var(--g-b) 55%) fixed,var(--ds-color-canvas);-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;color:var(--ds-color-ink);font:var(--ds-font-weight-body) var(--ds-text-body)/1.5 var(--font);background:linear-gradient(color-mix(in srgb,var(--ds-color-canvas) 30%,transparent),color-mix(in srgb,var(--ds-color-canvas) 78%,transparent)) fixed,var(--g-bg,none) center/cover fixed,linear-gradient(160deg,var(--g-a),var(--g-b) 55%) fixed,var(--ds-color-canvas);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button{font:inherit;cursor:pointer}
 a{color:inherit}
@@ -12,19 +12,21 @@ a{color:inherit}
 .g-title{flex:1;text-align:center}
 .g-title h1{margin:0;font:var(--ds-font-weight-display) clamp(20px,4.4vw,30px)/1.1 var(--font)}
 .g-title p{margin:var(--ds-spacing-xs) 0 0;font-size:var(--ds-text-caption);color:var(--ds-color-ink);opacity:.8}
-.g-balance{margin-left:auto;background:color-mix(in srgb,var(--ds-color-canvas) 70%,transparent);border-radius:var(--ds-radius-lg);padding:var(--ds-spacing-sm) var(--ds-spacing-md);text-align:right}
+.g-right{margin-left:auto;display:flex;gap:var(--ds-spacing-sm);align-items:stretch}
+.g-sound{width:44px;border:0;border-radius:var(--ds-radius-lg);background:color-mix(in srgb,var(--ds-color-canvas) 70%,transparent);color:var(--ds-color-ink);font-size:18px}
+.g-balance{background:color-mix(in srgb,var(--ds-color-canvas) 70%,transparent);border-radius:var(--ds-radius-lg);padding:var(--ds-spacing-sm) var(--ds-spacing-md);text-align:right}
 .g-balance small,.g-bet small{display:block;font-size:10px;letter-spacing:.06em;color:var(--ds-color-muted)}
 .g-balance b{font-size:var(--ds-text-title)}
 .g-banner{display:flex;justify-content:space-between;align-items:center;gap:var(--ds-spacing-sm);margin-bottom:var(--ds-spacing-sm);padding:var(--ds-spacing-sm) var(--ds-spacing-md);border-radius:var(--ds-radius-lg);background:var(--ds-color-secondary);color:var(--ds-color-on-primary);font-size:var(--ds-text-ui)}
 .g-machine{padding:var(--ds-spacing-md);border-radius:var(--ds-radius-card);background:var(--ds-color-canvas);border:1px solid var(--ds-color-hairline)}
 .g-machine.is-bonus{outline:2px solid var(--ds-color-secondary);outline-offset:2px}
-.g-reels{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--ds-spacing-sm)}
-.g-reel{display:grid;grid-template-rows:repeat(3,1fr);height:clamp(150px,34vw,264px);overflow:hidden;border-radius:var(--ds-radius-md);background:var(--ds-color-ink)}
+.g-reels{position:relative;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--ds-spacing-sm)}
+.g-reel{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));height:clamp(150px,34vw,264px);overflow:hidden;border-radius:var(--ds-radius-md);background:linear-gradient(180deg,color-mix(in srgb,var(--g-b) 78%,var(--ds-color-canvas)),color-mix(in srgb,var(--g-a) 22%,var(--ds-color-canvas)))}
 .g-strip{will-change:transform}
-.g-cell{display:grid;place-items:center;border-bottom:1px solid color-mix(in srgb,var(--ds-color-canvas) 10%,transparent);font:var(--ds-font-weight-display) clamp(24px,7vw,48px)/1 var(--font);color:var(--ds-color-canvas)}
-.g-cell.is-wild{color:var(--ds-color-primary)}
-.g-cell.is-scatter{color:var(--ds-color-secondary)}
-.g-cell.winner{background:color-mix(in srgb,var(--ds-color-primary) 35%,white);box-shadow:inset 0 0 0 2px var(--ds-color-primary)}
+.g-cell{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;overflow:hidden;border-bottom:1px solid color-mix(in srgb,var(--ds-color-canvas) 10%,transparent);font:var(--ds-font-weight-display) clamp(24px,7vw,48px)/1 var(--font);color:var(--ds-color-ink)}
+.g-cell img{width:84%;height:84%;object-fit:contain;pointer-events:none;user-select:none}
+.g-cell.winner{background:color-mix(in srgb,var(--ds-color-primary) 24%,transparent);box-shadow:inset 0 0 0 2px var(--ds-color-primary)}
+@media (prefers-reduced-motion:no-preference){.g-cell.winner img{animation:g-pop .7s ease-in-out infinite alternate}@keyframes g-pop{to{transform:scale(1.12)}}.g-big b{animation:g-bigin .5s cubic-bezier(.2,1.4,.4,1)}@keyframes g-bigin{from{transform:scale(.4);opacity:0}}}
 .g-msg{margin:var(--ds-spacing-md) 0 0;min-height:1.5em;text-align:center;font-size:var(--ds-text-ui);letter-spacing:.04em;color:var(--ds-color-muted)}
 .g-msg.is-win{color:var(--ds-color-primary)}
 .g-controls{display:flex;gap:var(--ds-spacing-md);margin-top:var(--ds-spacing-md)}
@@ -42,7 +44,10 @@ a{color:inherit}
 .g-pay table{width:100%;border-collapse:collapse;margin:var(--ds-spacing-md) 0}
 .g-pay th,.g-pay td{padding:var(--ds-spacing-sm);border-bottom:1px solid var(--ds-color-hairline);text-align:right;font-variant-numeric:tabular-nums}
 .g-pay th:first-child{text-align:left}.g-pay thead th{font-size:12px;color:var(--ds-color-muted)}
-.pay-glyph{display:inline-block;width:1.6em;text-align:center}
+.pay-glyph{display:inline-grid;width:32px;height:32px;place-items:center;vertical-align:middle;margin-right:var(--ds-spacing-xs)}.pay-glyph img{width:28px;height:28px}
+.g-big{position:absolute;inset:0;display:grid;place-content:center;gap:var(--ds-spacing-xs);text-align:center;border-radius:var(--ds-radius-md);background:color-mix(in srgb,var(--ds-color-canvas) 72%,transparent);pointer-events:none}
+.g-big b{font:var(--ds-font-weight-display) clamp(30px,9vw,56px)/1 var(--font);color:var(--ds-color-primary)}
+.g-big span{font:var(--ds-font-weight-display) clamp(20px,6vw,34px)/1 var(--font)}
 .g-pay ul{margin:0;padding-left:var(--ds-spacing-xl);color:var(--ds-color-muted);font-size:var(--ds-text-ui)}
 .g-pay li+li{margin-top:var(--ds-spacing-xs)}
 .g-fine{margin:var(--ds-spacing-lg) 0 0;font-size:var(--ds-text-caption);color:var(--ds-color-muted);text-align:center}
