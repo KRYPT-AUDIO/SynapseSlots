@@ -30,7 +30,7 @@
   function card(game){
     const tag=game.tag?`<span class="game-tag">${safeText(game.tag)}</span>`:"";
     const fav=favourites.has(game.key);
-    return `<article class="game-card"><button class="game-launch" data-play="${safeText(game.key)}" aria-label="Play ${safeText(game.name)}"><div class="game-art" style="--art:${game.art}">${tag}<span class="game-symbol" aria-hidden="true">${game.symbol}</span><span class="game-hover"><span>PLAY DEMO ↗</span></span></div><div class="game-name">${safeText(game.name)}</div><div class="game-meta"><span>${safeText(providerOf(game).split(" ")[0])}</span><span>${safeText(game.season)}</span></div></button>${favButton(game,fav)}</article>`;
+    return `<article class="game-card"><button class="game-launch" data-play="${safeText(game.key)}" aria-label="Play ${safeText(game.name)}"><div class="game-art" style="--art:${game.art}">${tag}${game.cover?`<img class="game-cover" src="${safeText(game.cover)}" alt="" loading="lazy" draggable="false">`:`<span class="game-symbol" aria-hidden="true">${game.symbol}</span>`}<span class="game-hover"><span>PLAY DEMO ↗</span></span></div><div class="game-name">${safeText(game.name)}</div><div class="game-meta"><span>${safeText(providerOf(game).split(" ")[0])}</span><span>${safeText(game.season)}</span></div></button>${favButton(game,fav)}</article>`;
   }
   function favButton(game,fav){
     return `<button class="fav-toggle" type="button" data-fav="${safeText(game.key)}" aria-pressed="${fav}" aria-label="${fav?"Remove":"Add"} ${safeText(game.name)} ${fav?"from":"to"} favourites">${fav?"♥":"♡"}</button>`;
