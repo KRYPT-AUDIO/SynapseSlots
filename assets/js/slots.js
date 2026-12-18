@@ -73,8 +73,9 @@
       const strip=[...reels[index],...Array.from({length:10+index*3},pick),...next[index]];
       const h=column.clientHeight/3;
       if(reduced){resolve();return}
-      column.innerHTML=strip.map((s,i)=>`<div class="reel-cell">${symbols[s].glyph}</div>`).join("");
-      const animation=column.animate([{transform:"translateY(0)"},{transform:`translateY(-${(strip.length-3)*h}px)`}],{duration:650+index*180,easing:"cubic-bezier(.16,.72,.2,1)",fill:"forwards"});
+      column.style.display="block";
+      column.innerHTML=`<div class="reel-strip">${strip.map(s=>`<div class="reel-cell" style="height:${h}px">${symbols[s].glyph}</div>`).join("")}</div>`;
+      const animation=column.firstElementChild.animate([{transform:"translateY(0)"},{transform:`translateY(-${(strip.length-3)*h}px)`}],{duration:650+index*180,easing:"cubic-bezier(.16,.72,.2,1)",fill:"forwards"});
       animation.finished.then(resolve).catch(resolve);
     })));
     reels=next;renderReels();

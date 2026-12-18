@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.2.0 — 2026-12-18
+
+### Added
+- **Synapse Originals**, a new game provider with five games made in-house: **Neon Nights** (expanding wilds), **Cyber Pharaoh** (free spins pay ×3), **Lucky Lanterns** (classic three reels, wins with a wild double), **Deep Synapse** (free spins pay ×3) and **Stardust Express** (expanding wilds). They sit in the catalogue like every other game: tap a card and the game opens in the same Synapse player, with the same age check, favourites, recently played and OPEN ↗ button.
+- Each game has a paytable and rules panel, bet and max bet, auto play ×10, and free-spins bonus rounds (except Lucky Lanterns). Demo credits are shared across the Originals and have no cash value.
+- The games' logic is in `games/core.js` and was simulated over a million spins per game: return to player is between 92% and 95%.
+- A game opened directly (not through the lobby) asks for the 18+ confirmation first.
+- A play-time reminder now also stops automatic play inside an Originals game.
+
+### Changed
+- Provider count, game count and the provider grid update automatically. The Originals are listed first and tagged NEW.
+- Cookies and storage page lists the new `synapse-slots-originals-wallet` key (Clear all my data removes it). Terms, About and footers say the Originals are made by Synapse Labs UK Ltd.
+
+### Fixed
+- The spin animation in Synapse Reels slid the whole reel out of view instead of scrolling its symbols. The symbols now scroll inside each reel.
+
+### Noted, not changed
+- Synapse Reels on the lobby page returns about 50% in simulation; the Originals were tuned higher.
+
 ## v1.1.1 — 2026-12-18
 
 ### Added

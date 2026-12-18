@@ -12,6 +12,7 @@
 - `assets/js/config.js` — version and company details shown in the footer and legal pages
 - `assets/js/legal.js` — small shared script for the legal pages
 - `assets/fonts/` — self-hosted Inter (SIL Open Font License)
+- `games/` — Synapse Originals: shared logic (`core.js`), page (`engine.js`), styles (`game.css`) and one HTML file per game. Add a game by copying one, then add it to `assets/js/data.js` with `provider:"Synapse Originals"`
 - `legal/` — terms, privacy, cookies and storage, responsible play, accessibility, about and contact
 - `CHANGELOG.md` — release notes
 
