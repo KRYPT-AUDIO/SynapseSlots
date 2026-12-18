@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/slots.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
+  <script defer src="assets/js/data.js?v=1.0.1"></script>
+  <script defer src="assets/js/slots.js?v=1.0.1"></script>
+  <script defer src="assets/js/app.js?v=1.0.1"></script>
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -36,29 +36,30 @@
 
   <main id="home">
     <section class="hero shell" aria-label="Featured games">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> THE NEXT LEVEL OF DEMO PLAY</div>
-        <h1>YOUR NEXT<br><span>BIG SPIN.</span></h1>
-        <p>Step into the Synapse universe. Discover a hand-picked collection of demo slots and play our own original machine.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#originals">PLAY SYNAPSE REELS <span>↗</span></a><a class="button button-quiet" href="#games">Explore games</a></div>
-        <div class="hero-proof"><span><b>24</b> DEMO GAMES</span><span class="proof-divider"></span><span><b>3</b> PROVIDERS</span><span class="proof-divider"></span><span><b>1,000</b> FREE CREDITS</span></div>
+      <div class="hero-copy" id="heroCopy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> <span id="heroEyebrow">THE NEXT LEVEL OF DEMO PLAY</span></div>
+        <h1 id="heroTitle">YOUR NEXT<br><span>BIG SPIN.</span></h1>
+        <p id="heroText">Step into the Synapse universe. Discover a hand-picked collection of demo slots and play our own original machine.</p>
+        <div class="hero-actions"><a class="button button-primary" id="heroCta" href="#originals"><span id="heroCtaLabel">PLAY SYNAPSE REELS</span> <span>↗</span></a><a class="button button-quiet" href="#games">Explore games</a></div>
+        <div class="hero-proof"><span><b data-count="games">24</b> DEMO GAMES</span><span class="proof-divider"></span><span><b data-count="providers">3</b> PROVIDERS</span><span class="proof-divider"></span><span><b>1,000</b> FREE CREDITS</span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="hero-chip chip-one">✦</div><div class="hero-chip chip-two">7</div><div class="hero-chip chip-three">◆</div>
-        <div class="hero-machine"><div class="machine-top"><span></span><b>SYNAPSE</b><span></span></div><div class="hero-reels"><i>✦</i><i>7</i><i>◆</i></div><div class="machine-bottom">NEON EDITION <span>● ● ●</span></div></div>
+        <div class="hero-machine"><div class="machine-top"><span></span><b>SYNAPSE</b><span></span></div><div class="hero-reels" id="heroReels"><i>✦</i><i>7</i><i>◆</i></div><div class="machine-bottom">NEON EDITION <span>● ● ●</span></div></div>
         <div class="hero-glow"></div>
       </div>
-      <div class="hero-pagination"><span class="pagination-active"></span><span></span><span></span></div>
+      <div class="hero-pagination" id="heroDots" role="group" aria-label="Featured slides"></div>
     </section>
 
     <section class="stats shell" aria-label="Lobby facts">
-      <div><strong>24</strong><span>DEMO GAMES</span></div><div><strong>03</strong><span>GAME PROVIDERS</span></div><div><strong>1K</strong><span>STARTING CREDITS</span></div><div><strong>00</strong><span>DEPOSITS REQUIRED</span></div>
+      <div><strong data-count="games">24</strong><span>DEMO GAMES</span></div><div><strong data-count="providers" data-pad="2">03</strong><span>GAME PROVIDERS</span></div><div><strong>1K</strong><span>STARTING CREDITS</span></div><div><strong>00</strong><span>DEPOSITS REQUIRED</span></div>
     </section>
 
     <section class="category-section">
       <div class="shell category-bar" id="categoryBar" aria-label="Filter games">
         <button class="category active" data-category="All" aria-pressed="true">✧ <span>All games</span></button>
+        <button class="category" data-category="Favourites" aria-pressed="false">♥ <span>Favourites</span></button>
         <button class="category" data-category="Hot" aria-pressed="false">♨ <span>Hot</span></button>
         <button class="category" data-category="New" aria-pressed="false">✦ <span>New</span></button>
         <button class="category" data-category="Christmas" aria-pressed="false">❄ <span>Christmas</span></button>
@@ -71,6 +72,11 @@
     <section class="section shell" id="featured">
       <div class="section-heading"><div><div class="eyebrow">CURATED FOR YOU</div><h2>Featured <span>games</span></h2></div><a class="text-link" href="#games">View all games <b>↗</b></a></div>
       <div class="game-strip" id="featuredGames"></div>
+    </section>
+
+    <section class="section shell recent-section" id="recent" hidden>
+      <div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recently <span>played</span></h2></div><button class="text-link text-button" id="clearRecent" type="button">Clear history <b>✕</b></button></div>
+      <div class="game-strip" id="recentGames"></div>
     </section>
 
     <section class="originals-section" id="originals">
@@ -107,7 +113,7 @@
     <section class="responsible-section"><div class="shell responsible-inner"><div class="age-mark">18<span>+</span></div><div><div class="eyebrow">DEMO PLAY ONLY</div><h2>Keep it <span>in control.</span></h2><p>Synapse Slots is a demo experience. Games use play credits only — no deposits, prizes or real-money betting. Take breaks and keep play in perspective.</p></div><div class="support-note"><b>Need support?</b><p>Visit <a href="https://www.gambleaware.org/" target="_blank" rel="noopener noreferrer">GambleAware</a> for information and support.</p></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-top"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="M32 13H18l-5 8 18 2-4 12H14"/></svg></span><span class="brand-word">SYNAPSE <b>SLOTS</b><small>PLAY IN A NEW DIMENSION</small></span></a><p>A futuristic demo slots lobby by Synapse Labs.</p><a class="footer-home" href="https://synapselabs.uk/">SYNAPSE LABS ↗</a></div><div class="shell footer-bottom"><span>© <span id="year"></span> Synapse Slots. All rights reserved.</span><span>Demo environment · Play credits have no monetary value.</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-top"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="M32 13H18l-5 8 18 2-4 12H14"/></svg></span><span class="brand-word">SYNAPSE <b>SLOTS</b><small>PLAY IN A NEW DIMENSION</small></span></a><p>A futuristic demo slots lobby by Synapse Labs.</p><a class="footer-home" href="https://synapselabs.uk/">SYNAPSE LABS ↗</a></div><div class="shell footer-bottom"><span>© <span id="year"></span> Synapse Slots. All rights reserved.</span><span>Demo environment · Play credits have no monetary value. · <span class="version-tag">v1.0.1</span></span></div></footer>
 
   <div class="game-player" id="gamePlayer" hidden role="dialog" aria-modal="true" aria-labelledby="playerTitle">
     <div class="player-bar"><a class="player-brand" href="#home">SYNAPSE <b>SLOTS</b></a><div class="player-title"><strong id="playerTitle">Game title</strong><small id="playerProvider">Demo game</small></div><a class="player-open" id="openExternal" href="#" target="_blank" rel="noopener noreferrer">OPEN ↗</a><button id="closePlayer" class="player-close">CLOSE ✕</button></div>

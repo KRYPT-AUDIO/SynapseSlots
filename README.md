@@ -6,20 +6,25 @@
 - `assets/css/main.css` — all visual styling, responsive layouts and motion
 - `assets/js/data.js` — the 24-game catalogue and demo launch URLs
 - `assets/js/slots.js` — Synapse Reels demo engine, local credits and paytable
-- `assets/js/app.js` — lobby rendering, categories, search, providers and game player
+- `assets/js/app.js` — lobby rendering, hero slides, categories, search, favourites, recently played, providers and game player
+- `CHANGELOG.md` — release notes
 
-## Deploy
+## Live site
 
-Upload the contents of this folder into the existing `/Slots/` directory so that `index.html` remains at:
+https://krypt-audio.github.io/SynapseSlots/
 
-`https://synapselabs.uk/Slots/index.html`
+The site is served by GitHub Pages from the `main` branch. Every push to `main` redeploys it automatically, usually within a minute or two.
 
 No build step, Composer, npm, database or server-side runtime is required.
+
+## Versioning
+
+The current version is shown in the footer and recorded in `CHANGELOG.md`. Asset links in `index.html` carry a `?v=` query string matching the version, so browsers fetch fresh CSS and JavaScript after each release. Bump it with the version.
 
 ## Important demo notes
 
 - The slot machine uses browser-local demo credits only.
-- Demo balance is stored in `localStorage` and can be reset at any time.
+- Demo balance, favourites and recently played games are stored in the browser's `localStorage`; nothing is sent to a server.
 - The provider game launch URLs are carried over from the supplied source. They are third-party demo endpoints and may change, expire, or reject embedding independently of this site.
 - The catalogue and provider names are retained from the supplied source. Verify all third-party launch permissions and terms before public deployment.
 - This is a demo-only interface. It does not implement accounts, deposits, cash prizes or real-money gambling.
