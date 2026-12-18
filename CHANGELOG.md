@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.3 — 2026-12-18
+
+### Changed
+- **New visual design** based on the 1win design system from getdesign.md (`DESIGN.md`): a near-black canvas with flat dark-grey cards, Inter at heavy weights, green for primary actions (Spin, Play, confirm) and blue for links, active tabs, badges and toggles. Synapse Slots keeps its own name, logo, copy, layout and legal content.
+- The stylesheet was rewritten around design tokens (`assets/css/design-tokens.css`, used as `var(--ds-…)`), replacing about 200 hard-coded colours.
+- The hero is now a rounded banner card with a colourful artwork panel; stats, Synapse Reels, providers and the responsible-play strip are flat cards.
+- Category tabs are outlined pills, with the active tab in blue. Game badges are blue pills.
+- Fonts: Inter (self-hosted) replaces DM Sans and Space Grotesk.
+
+### Added
+- `DESIGN.md` and `AGENTS.md`, so future changes follow the same design rules.
+
 ## v1.0.2 — 2026-12-18
 
 ### Added

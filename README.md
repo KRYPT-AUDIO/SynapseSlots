@@ -3,13 +3,15 @@
 ## Structure
 
 - `index.html` — semantic page structure and metadata
-- `assets/css/main.css` — all visual styling, responsive layouts and motion
+- `DESIGN.md` — the visual design system (colours, type, spacing, components)
+- `assets/css/design-tokens.css` — design tokens from DESIGN.md
+- `assets/css/main.css` — all visual styling, built on the design tokens
 - `assets/js/data.js` — the 24-game catalogue and demo launch URLs
 - `assets/js/slots.js` — Synapse Reels demo engine, local credits and paytable
 - `assets/js/app.js` — lobby rendering, hero slides, categories, search, favourites, recently played, providers and game player
 - `assets/js/config.js` — version and company details shown in the footer and legal pages
 - `assets/js/legal.js` — small shared script for the legal pages
-- `assets/fonts/` — self-hosted DM Sans and Space Grotesk (SIL Open Font License)
+- `assets/fonts/` — self-hosted Inter (SIL Open Font License)
 - `legal/` — terms, privacy, cookies and storage, responsible play, accessibility, about and contact
 - `CHANGELOG.md` — release notes
 

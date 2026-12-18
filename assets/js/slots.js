@@ -31,7 +31,7 @@
     $("betValue").textContent=bets[state.betIndex];
     save();
   }
-  function message(text,win=false){$("slotMessage").textContent=text;$("slotMessage").style.color=win?"#55f2d5":"#b9a8ff"}
+  function message(text,win=false){$("slotMessage").textContent=text;$("slotMessage").style.color=win?"var(--c-primary)":"var(--c-muted)"}
   function evaluate(){
     const lineBet=bets[state.betIndex]/5;let total=0;const hits=[];
     lines.forEach(line=>{
