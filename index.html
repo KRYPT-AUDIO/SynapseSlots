@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#080914">
   <meta name="description" content="Explore Synapse Slots: a futuristic demo slots lobby with free-play games and Synapse Reels. No deposits or real-money play.">
   <title>Synapse Slots — Enter the Neon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=1.0.1">
-  <script defer src="assets/js/data.js?v=1.0.1"></script>
-  <script defer src="assets/js/slots.js?v=1.0.1"></script>
-  <script defer src="assets/js/app.js?v=1.0.1"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=1.0.2">
+  <link rel="stylesheet" href="assets/css/main.css?v=1.0.2">
+  <script defer src="assets/js/config.js?v=1.0.2"></script>
+  <script defer src="assets/js/data.js?v=1.0.2"></script>
+  <script defer src="assets/js/slots.js?v=1.0.2"></script>
+  <script defer src="assets/js/app.js?v=1.0.2"></script>
 </head>
 <body>
+  <a class="skip-link" href="#games">Skip to games</a>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <div class="notice-bar"><div class="shell notice-inner"><span><i class="live-dot"></i> <strong>DEMO ENVIRONMENT</strong> &nbsp; All games use play credits only. No deposits or real-money play.</span><span class="notice-right">18+ &nbsp;·&nbsp; Play responsibly</span></div></div>
 
@@ -29,6 +29,7 @@
       </nav>
       <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="headerSearch" type="search" placeholder="Find a game…" aria-label="Search games"></label>
       <div class="wallet"><span><small>DEMO BALANCE</small><b id="navBalance">1,000 <em>CR</em></b></span><button id="resetWallet" class="wallet-reset" type="button" title="Reset demo credits">↻</button></div>
+      <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Play settings" title="Play settings" data-open-settings>⚙</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     </div>
     <div class="mobile-nav" id="mobileNav"><a href="#home">Lobby</a><a href="#originals">Originals</a><a href="#featured">Featured</a><a href="#games">All games</a><a href="#providers">Providers</a></div>
@@ -103,22 +104,123 @@
     </section>
 
     <section class="section shell" id="games">
-      <div class="section-heading"><div><div class="eyebrow">THE FULL COLLECTION</div><h2 id="gamesTitle">Explore <span>all games</span></h2><p class="section-subtitle" id="gameCount">Browse the demo collection.</p></div><label class="game-search"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search the lobby…" aria-label="Search all games"></label></div>
+      <div class="section-heading"><div><div class="eyebrow">THE FULL COLLECTION</div><h2 id="gamesTitle">Explore <span>all games</span></h2><p class="section-subtitle" id="gameCount">Browse the demo collection.</p></div><div class="games-tools"><label class="game-search"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search the lobby…" aria-label="Search all games"></label><label class="sort-wrap"><span class="visually-hidden">Sort games</span><select id="gameSort"><option value="featured">Sort: Featured</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option><option value="provider">Sort: Provider</option></select></label><button class="button button-quiet surprise-button" id="surpriseMe" type="button">🎲 Surprise me</button></div></div>
       <div class="game-grid" id="gameGrid"></div>
       <p class="empty-state" id="emptyState" hidden>No games found. Try another search.</p>
     </section>
 
     <section class="providers-section" id="providers"><div class="shell"><div class="section-heading"><div><div class="eyebrow">OUR GAME PARTNERS</div><h2>Game <span>providers</span></h2></div></div><div class="provider-grid" id="providerGrid"></div></div></section>
 
-    <section class="responsible-section"><div class="shell responsible-inner"><div class="age-mark">18<span>+</span></div><div><div class="eyebrow">DEMO PLAY ONLY</div><h2>Keep it <span>in control.</span></h2><p>Synapse Slots is a demo experience. Games use play credits only — no deposits, prizes or real-money betting. Take breaks and keep play in perspective.</p></div><div class="support-note"><b>Need support?</b><p>Visit <a href="https://www.gambleaware.org/" target="_blank" rel="noopener noreferrer">GambleAware</a> for information and support.</p></div></div></section>
+    <section class="responsible-section"><div class="shell responsible-inner"><div class="age-mark">18<span>+</span></div><div><div class="eyebrow">DEMO PLAY ONLY</div><h2>Keep it <span>in control.</span></h2><p>Synapse Slots is a demo experience. Games use play credits only — no deposits, prizes or real-money betting. Take breaks and keep play in perspective.</p></div><div class="support-note"><b>Need support?</b><p>Call the National Gambling Helpline free on <a href="tel:08088020133">0808 8020 133</a>, 24/7, or read our <a href="legal/responsible-play.html">responsible play</a> page.</p></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-top"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="M32 13H18l-5 8 18 2-4 12H14"/></svg></span><span class="brand-word">SYNAPSE <b>SLOTS</b><small>PLAY IN A NEW DIMENSION</small></span></a><p>A futuristic demo slots lobby by Synapse Labs.</p><a class="footer-home" href="https://synapselabs.uk/">SYNAPSE LABS ↗</a></div><div class="shell footer-bottom"><span>© <span id="year"></span> Synapse Slots. All rights reserved.</span><span>Demo environment · Play credits have no monetary value. · <span class="version-tag">v1.0.1</span></span></div></footer>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="M32 13H18l-5 8 18 2-4 12H14"/></svg></span><span class="brand-word">SYNAPSE <b>SLOTS</b><small>PLAY IN A NEW DIMENSION</small></span></a>
+        <p>A free demo slots lobby. No deposits, no stakes, no prizes. Demo credits have no cash value.</p>
+        <div class="footer-badges"><span class="badge-18">18+</span><a href="https://www.begambleaware.org/" target="_blank" rel="noopener noreferrer">BeGambleAware.org</a></div>
+      </div>
+      <nav class="footer-col" aria-label="Legal">
+        <h3>Legal</h3>
+        <a href="legal/terms.html">Terms of use</a>
+        <a href="legal/privacy.html">Privacy notice</a>
+        <a href="legal/cookies.html">Cookies and storage</a>
+        <a href="legal/accessibility.html">Accessibility</a>
+      </nav>
+      <nav class="footer-col" aria-label="Play safe">
+        <h3>Play safe</h3>
+        <a href="legal/responsible-play.html">Responsible play</a>
+        <button class="footer-link-button" type="button" data-open-settings>Play settings</button>
+        <a href="https://www.gamstop.co.uk/" target="_blank" rel="noopener noreferrer">GAMSTOP self-exclusion</a>
+        <a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener noreferrer">GamCare</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Need to talk?</h3>
+        <p class="helpline">National Gambling Helpline<br><a href="tel:08088020133">0808 8020 133</a></p>
+        <p class="footer-small">Free, confidential, 24 hours a day.</p>
+        <a href="legal/about.html">About and contact</a>
+      </div>
+    </div>
+    <div class="shell footer-legal">
+      <p>Synapse Slots is operated by <span data-site="company.name">Synapse Labs UK Ltd</span>, a company registered in <span data-site="company.registeredIn" data-missing="[place of registration to be added]"></span> with company number <span data-site="company.number" data-missing="[company number to be added]"></span>. Registered office: <span data-site="company.office" data-missing="[registered office address to be added]"></span>.<span data-site-optional="company.vat"> VAT number: <span data-site="company.vat"></span>.</span></p>
+      <p>Synapse Slots does not offer gambling: no money can be deposited, staked or won, so it is not licensed by the Gambling Commission. Game names and artwork belong to their providers, Inspired Entertainment, ELK Studios and Hacksaw Gaming. Synapse Slots is not affiliated with or endorsed by them.</p>
+    </div>
+    <div class="shell footer-bottom"><span>© <span class="js-year">2026</span> <span data-site="company.name">Synapse Labs UK Ltd</span>. All rights reserved.</span><span>Demo environment · <span class="version-tag">v<span data-site="version">1.0.2</span></span></span></div>
+  </footer>
 
   <div class="game-player" id="gamePlayer" hidden role="dialog" aria-modal="true" aria-labelledby="playerTitle">
     <div class="player-bar"><a class="player-brand" href="#home">SYNAPSE <b>SLOTS</b></a><div class="player-title"><strong id="playerTitle">Game title</strong><small id="playerProvider">Demo game</small></div><a class="player-open" id="openExternal" href="#" target="_blank" rel="noopener noreferrer">OPEN ↗</a><button id="closePlayer" class="player-close">CLOSE ✕</button></div>
     <iframe id="gameFrame" title="Demo slot game" src="about:blank" allow="autoplay; fullscreen" allowfullscreen></iframe>
     <div class="player-foot">DEMO PLAY ONLY · NO REAL-MONEY BETTING</div>
+  </div>
+  <div class="overlay" id="ageGate" hidden>
+    <div class="dialog age-dialog" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageText">
+      <div class="age-mark">18<span>+</span></div>
+      <h2 id="ageTitle">Are you <span>18 or over?</span></h2>
+      <p id="ageText">Synapse Slots is a free demo site for adults. No money can be staked or won, but slot-style games are still only for people aged 18 and over.</p>
+      <div class="dialog-actions"><button class="button button-primary" id="ageYes" type="button">YES, I'M 18 OR OVER</button><button class="button button-quiet" id="ageNo" type="button">No, I'm under 18</button></div>
+      <p class="dialog-fine">By entering you agree to our <a href="legal/terms.html">terms of use</a>. See our <a href="legal/privacy.html">privacy notice</a>.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="ageBlocked" hidden>
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="blockedTitle">
+      <h2 id="blockedTitle">Sorry, Synapse Slots is <span>for adults only.</span></h2>
+      <p>Come back when you're 18. If gambling is affecting you or someone you know, <a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener noreferrer">GamCare</a> can help, whatever your age.</p>
+      <div class="dialog-actions"><button class="button button-quiet" id="ageBack" type="button">I made a mistake</button></div>
+    </div>
+  </div>
+
+  <div class="storage-banner" id="storageBanner" hidden role="region" aria-label="Storage choices">
+    <div class="shell storage-inner">
+      <p><b>Your browser, your choice.</b> We set no cookies and run no tracking. The site keeps your demo balance, favourites and settings in your browser so they work. May we also remember your recently played games? <a href="legal/cookies.html">Details</a></p>
+      <div class="storage-actions"><button class="button button-quiet" id="storageEssential" type="button">Essential only</button><button class="button button-primary" id="storageAll" type="button">Allow history</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="settingsDialog" hidden>
+    <div class="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="dialog-close" id="settingsClose" type="button" aria-label="Close settings">✕</button>
+      <div class="eyebrow">PLAY SAFE</div>
+      <h2 id="settingsTitle">Play <span>settings</span></h2>
+      <p class="settings-session">You've been here for <b id="sessionTime">0 minutes</b> this visit.</p>
+      <fieldset class="setting-group">
+        <legend>Play-time reminders</legend>
+        <div class="segmented" id="reminderChoices">
+          <label><input type="radio" name="reminder" value="0"><span>Off</span></label>
+          <label><input type="radio" name="reminder" value="15"><span>15 min</span></label>
+          <label><input type="radio" name="reminder" value="30"><span>30 min</span></label>
+          <label><input type="radio" name="reminder" value="60"><span>60 min</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Browser storage</legend>
+        <label class="switch-row"><input type="checkbox" id="historyToggle"><span class="switch" aria-hidden="true"></span><span><b>Remember recently played</b><small>Optional. Turning it off deletes your history.</small></span></label>
+        <p class="setting-note">Your balance, favourites and settings are always kept in this browser so they work. Nothing is sent to us.</p>
+        <button class="button button-quiet danger-button" id="clearData" type="button">Clear all my data</button>
+        <p class="setting-status" id="settingsStatus" role="status"></p>
+      </fieldset>
+      <p class="dialog-fine"><a href="legal/responsible-play.html">Responsible play</a> · <a href="legal/cookies.html">Cookies and storage</a> · <a href="legal/privacy.html">Privacy</a></p>
+    </div>
+  </div>
+
+  <div class="overlay" id="realityCheck" hidden>
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="realityTitle" aria-describedby="realityText">
+      <div class="eyebrow">PLAY-TIME REMINDER</div>
+      <h2 id="realityTitle">Time <span>check.</span></h2>
+      <p id="realityText">You've been playing for <b id="realityTime">30 minutes</b>.</p>
+      <div class="dialog-actions"><button class="button button-primary" id="realityContinue" type="button">KEEP PLAYING</button><button class="button button-quiet" id="realityBreak" type="button">Take a break</button></div>
+      <p class="dialog-fine">Change reminders in <button class="link-button" type="button" data-open-settings>Play settings</button>.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="breakScreen" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="breakTitle">
+      <h2 id="breakTitle">Enjoy <span>your break.</span></h2>
+      <p>The game has been closed. Stretch, grab a drink, and come back whenever you like.</p>
+      <div class="dialog-actions"><button class="button button-quiet" id="breakDone" type="button">Back to the lobby</button></div>
+    </div>
   </div>
 </body>
 </html>

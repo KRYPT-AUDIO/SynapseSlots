@@ -7,7 +7,15 @@
 - `assets/js/data.js` — the 24-game catalogue and demo launch URLs
 - `assets/js/slots.js` — Synapse Reels demo engine, local credits and paytable
 - `assets/js/app.js` — lobby rendering, hero slides, categories, search, favourites, recently played, providers and game player
+- `assets/js/config.js` — version and company details shown in the footer and legal pages
+- `assets/js/legal.js` — small shared script for the legal pages
+- `assets/fonts/` — self-hosted DM Sans and Space Grotesk (SIL Open Font License)
+- `legal/` — terms, privacy, cookies and storage, responsible play, accessibility, about and contact
 - `CHANGELOG.md` — release notes
+
+## Company details
+
+UK law requires a limited company's website to show its registered name, registered number, the part of the UK it is registered in and its registered office address. Fill these in once in `assets/js/config.js`. Empty values appear on the site as highlighted "[to be added]" placeholders.
 
 ## Live site
 

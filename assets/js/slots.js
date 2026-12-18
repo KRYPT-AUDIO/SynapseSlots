@@ -82,7 +82,8 @@
     $("maxBet").addEventListener("click",()=>{if(!busy){state.betIndex=bets.length-1;update()}});
     $("refillButton").addEventListener("click",reset);$("resetWallet").addEventListener("click",reset);
     $("autoButton").addEventListener("click",()=>{if(autoRemaining){stopAuto()}else{autoRemaining=10;updateAuto();spin()}});
-    document.addEventListener("keydown",event=>{if(event.code==="Space"&&event.target===document.body&&$("gamePlayer").hidden){event.preventDefault();spin()}});
+    document.addEventListener("keydown",event=>{if(event.code==="Space"&&event.target===document.body&&$("gamePlayer").hidden&&!document.body.classList.contains("dialog-open")){event.preventDefault();spin()}});
+    window.addEventListener("synapse:pause",stopAuto);
   }
   document.addEventListener("DOMContentLoaded",init);
 })();

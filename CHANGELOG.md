@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0.2 — 2026-12-18
+
+### Added
+- **Legal pages** in `legal/`: Terms of use, Privacy notice, Cookies and storage, Responsible play, Accessibility statement, and About and contact.
+- **Full legal footer:** company disclosure line, links to every legal page, National Gambling Helpline, GAMSTOP, GamCare and BeGambleAware, a "not a gambling operator" statement and a provider trademark notice.
+- **Company details in one place:** `assets/js/config.js`. Any detail left empty shows as a highlighted "[to be added]" placeholder.
+- **18+ age check** before the lobby or any game opens, with an under-18 screen.
+- **Storage choices:** a first-visit banner asks whether to keep recently played history. It's off unless the visitor allows it.
+- **Play settings panel** (⚙ in the header, the footer link, or `#settings`): time on site this visit, play-time reminders (off / 15 / 30 / 60 minutes, default 30), a history on/off switch, and "Clear all my data".
+- **Play-time reminders:** a pop-up showing time played, with Keep playing or Take a break (closes the game). It also stops Synapse Reels autoplay.
+- **Sort** (Featured, A to Z, Z to A, Provider) and **Surprise me** (opens a random game from the current filter).
+- Skip link for keyboard users, and keyboard focus kept inside open dialogs.
+
+### Changed
+- Fonts are now hosted with the site instead of loaded from Google Fonts, so no visitor data goes to a font provider. The OFL licence files are in `assets/fonts/`.
+- The responsible-play strip now gives the helpline number.
+- The 18+ badge no longer splits onto two lines.
+
 ## v1.0.1 — 2026-12-18
 
 ### Added
