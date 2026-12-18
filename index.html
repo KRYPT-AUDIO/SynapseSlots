@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080914">
+  <meta name="description" content="Explore Synapse Slots: a futuristic demo slots lobby with free-play games and Synapse Reels. No deposits or real-money play.">
+  <title>Synapse Slots — Enter the Neon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/slots.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="notice-bar"><div class="shell notice-inner"><span><i class="live-dot"></i> <strong>DEMO ENVIRONMENT</strong> &nbsp; All games use play credits only. No deposits or real-money play.</span><span class="notice-right">18+ &nbsp;·&nbsp; Play responsibly</span></div></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Synapse Slots home">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="M32 13H18l-5 8 18 2-4 12H14"/></svg></span>
+        <span class="brand-word">SYNAPSE <b>SLOTS</b><small>PLAY IN A NEW DIMENSION</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" class="active">Lobby</a><a href="#originals">Originals</a><a href="#featured">Featured</a><a href="#games">All games</a><a href="#providers">Providers</a>
+      </nav>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="headerSearch" type="search" placeholder="Find a game…" aria-label="Search games"></label>
+      <div class="wallet"><span><small>DEMO BALANCE</small><b id="navBalance">1,000 <em>CR</em></b></span><button id="resetWallet" class="wallet-reset" type="button" title="Reset demo credits">↻</button></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav"><a href="#home">Lobby</a><a href="#originals">Originals</a><a href="#featured">Featured</a><a href="#games">All games</a><a href="#providers">Providers</a></div>
+  </header>
+
+  <main id="home">
+    <section class="hero shell" aria-label="Featured games">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE NEXT LEVEL OF DEMO PLAY</div>
+        <h1>YOUR NEXT<br><span>BIG SPIN.</span></h1>
+        <p>Step into the Synapse universe. Discover a hand-picked collection of demo slots and play our own original machine.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#originals">PLAY SYNAPSE REELS <span>↗</span></a><a class="button button-quiet" href="#games">Explore games</a></div>
+        <div class="hero-proof"><span><b>24</b> DEMO GAMES</span><span class="proof-divider"></span><span><b>3</b> PROVIDERS</span><span class="proof-divider"></span><span><b>1,000</b> FREE CREDITS</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-chip chip-one">✦</div><div class="hero-chip chip-two">7</div><div class="hero-chip chip-three">◆</div>
+        <div class="hero-machine"><div class="machine-top"><span></span><b>SYNAPSE</b><span></span></div><div class="hero-reels"><i>✦</i><i>7</i><i>◆</i></div><div class="machine-bottom">NEON EDITION <span>● ● ●</span></div></div>
+        <div class="hero-glow"></div>
+      </div>
+      <div class="hero-pagination"><span class="pagination-active"></span><span></span><span></span></div>
+    </section>
+
+    <section class="stats shell" aria-label="Lobby facts">
+      <div><strong>24</strong><span>DEMO GAMES</span></div><div><strong>03</strong><span>GAME PROVIDERS</span></div><div><strong>1K</strong><span>STARTING CREDITS</span></div><div><strong>00</strong><span>DEPOSITS REQUIRED</span></div>
+    </section>
+
+    <section class="category-section">
+      <div class="shell category-bar" id="categoryBar" aria-label="Filter games">
+        <button class="category active" data-category="All" aria-pressed="true">✧ <span>All games</span></button>
+        <button class="category" data-category="Hot" aria-pressed="false">♨ <span>Hot</span></button>
+        <button class="category" data-category="New" aria-pressed="false">✦ <span>New</span></button>
+        <button class="category" data-category="Christmas" aria-pressed="false">❄ <span>Christmas</span></button>
+        <button class="category" data-category="Halloween" aria-pressed="false">☾ <span>Halloween</span></button>
+        <button class="category" data-category="Easter" aria-pressed="false">◇ <span>Easter</span></button>
+        <button class="category" data-category="Autumn" aria-pressed="false">❧ <span>Autumn</span></button>
+      </div>
+    </section>
+
+    <section class="section shell" id="featured">
+      <div class="section-heading"><div><div class="eyebrow">CURATED FOR YOU</div><h2>Featured <span>games</span></h2></div><a class="text-link" href="#games">View all games <b>↗</b></a></div>
+      <div class="game-strip" id="featuredGames"></div>
+    </section>
+
+    <section class="originals-section" id="originals">
+      <div class="shell originals-layout">
+        <div class="originals-intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> BUILT BY SYNAPSE</div>
+          <h2>MEET YOUR<br><span>NEW ORIGINAL.</span></h2>
+          <p>Five reels. Five paylines. One Synapse wild. Our own demo slot, built for the lobby and powered by free-play credits.</p>
+          <div class="original-features"><div><span class="feature-icon">✦</span><span><b>Five reels</b><small>Classic slot layout</small></span></div><div><span class="feature-icon">◇</span><span><b>Five paylines</b><small>Multiple ways to win</small></span></div><div><span class="feature-icon">∞</span><span><b>Free credits</b><small>Reset whenever you like</small></span></div></div>
+          <p class="fine-print">Demo credits have no cash value and cannot be withdrawn or exchanged.</p>
+        </div>
+        <div class="slot-shell">
+          <div class="slot-header"><div><span class="slot-live"></span> SYNAPSE ORIGINAL</div><span class="slot-version">NEON REELS / 01</span></div>
+          <div class="slot-machine"><div class="slot-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="reels" id="reels" aria-label="Slot reels"></div><div class="win-message" id="slotMessage" aria-live="polite">READY WHEN YOU ARE</div></div>
+          <div class="slot-controls">
+            <div class="slot-metric"><small>CREDITS</small><b id="slotBalance">1,000</b></div>
+            <div class="bet-control"><button id="betDown" aria-label="Decrease bet">−</button><span><small>BET</small><b id="betValue">10</b></span><button id="betUp" aria-label="Increase bet">+</button></div>
+            <button id="spinButton" class="spin-button">SPIN <span>↗</span></button>
+          </div>
+          <div class="slot-options"><button id="autoButton" aria-pressed="false">AUTO ×10</button><button id="maxBet">MAX BET</button><button id="refillButton">RESET CREDITS</button></div>
+          <div class="paytable" id="paytable"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="games">
+      <div class="section-heading"><div><div class="eyebrow">THE FULL COLLECTION</div><h2 id="gamesTitle">Explore <span>all games</span></h2><p class="section-subtitle" id="gameCount">Browse the demo collection.</p></div><label class="game-search"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search the lobby…" aria-label="Search all games"></label></div>
+      <div class="game-grid" id="gameGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No games found. Try another search.</p>
+    </section>
+
+    <section class="providers-section" id="providers"><div class="shell"><div class="section-heading"><div><div class="eyebrow">OUR GAME PARTNERS</div><h2>Game <span>providers</span></h2></div></div><div class="provider-grid" id="providerGrid"></div></div></section>
+
+    <section class="responsible-section"><div class="shell responsible-inner"><div class="age-mark">18<span>+</span></div><div><div class="eyebrow">DEMO PLAY ONLY</div><h2>Keep it <span>in control.</span></h2><p>Synapse Slots is a demo experience. Games use play credits only — no deposits, prizes or real-money betting. Take breaks and keep play in perspective.</p></div><div class="support-note"><b>Need support?</b><p>Visit <a href="https://www.gambleaware.org/" target="_blank" rel="noopener noreferrer">GambleAware</a> for information and support.</p></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-top"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z"/><path d="M32 13H18l-5 8 18 2-4 12H14"/></svg></span><span class="brand-word">SYNAPSE <b>SLOTS</b><small>PLAY IN A NEW DIMENSION</small></span></a><p>A futuristic demo slots lobby by Synapse Labs.</p><a class="footer-home" href="https://synapselabs.uk/">SYNAPSE LABS ↗</a></div><div class="shell footer-bottom"><span>© <span id="year"></span> Synapse Slots. All rights reserved.</span><span>Demo environment · Play credits have no monetary value.</span></div></footer>
+
+  <div class="game-player" id="gamePlayer" hidden role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="player-bar"><a class="player-brand" href="#home">SYNAPSE <b>SLOTS</b></a><div class="player-title"><strong id="playerTitle">Game title</strong><small id="playerProvider">Demo game</small></div><a class="player-open" id="openExternal" href="#" target="_blank" rel="noopener noreferrer">OPEN ↗</a><button id="closePlayer" class="player-close">CLOSE ✕</button></div>
+    <iframe id="gameFrame" title="Demo slot game" src="about:blank" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="player-foot">DEMO PLAY ONLY · NO REAL-MONEY BETTING</div>
+  </div>
+</body>
+</html>
