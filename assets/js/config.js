@@ -4,7 +4,7 @@
    registered number, the part of the UK it is registered in, and its
    registered office address. Fill in the empty values below. */
 window.SYNAPSE_SITE = {
-  version: "1.1.0",
+  version: "1.1.1",
   legalUpdated: "18 December 2026",
   company: {
     name: "Synapse Labs UK Ltd",

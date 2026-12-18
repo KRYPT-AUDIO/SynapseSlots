@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.1 — 2026-12-18
+
+### Added
+- **Share image** (`assets/og-image.png`, 1200×630) for link previews, with `og:image` and `twitter:card` set to large image. It uses the site's design tokens, Inter and the hexagon logo, and says play credits only, no deposits, 18+.
+
 ## v1.1.0 — 2026-12-18
 
 ### Added
