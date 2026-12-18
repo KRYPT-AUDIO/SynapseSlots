@@ -1,7 +1,7 @@
-/* Synapse Slots — main stylesheet (v1.1.0)
+/* Synapse Slots — main stylesheet (v1.1.1)
    Visual language: DESIGN.md (tokens in design-tokens.css, used as var(--ds-…)).
    Synapse branding, copy and layout are our own. */
-@import url("design-tokens.css?v=1.1.0");
+@import url("design-tokens.css?v=1.1.1");
 
 :root{
   color-scheme:dark;
